@@ -1,0 +1,1361 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>배움터 대시보드 v2</title>
+  <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg:         #f5f5f2;
+      --surface:    #ffffff;
+      --border:     #e8e8e4;
+      --border-2:   #f0f0ec;
+      --text-1:     #111110;
+      --text-2:     #5c5c58;
+      --text-3:     #9c9c96;
+      --green-dark: #1b4332;
+      --green-mid:  #2d6a4f;
+      --green-nav:  #52b788;
+      --blue:       #2563eb;
+      --blue-dim:   #eff4ff;
+      --green:      #16a34a;
+      --green-dim:  #f0fdf4;
+      --amber:      #d97706;
+      --amber-dim:  #fffbeb;
+      --red:        #dc2626;
+      --red-dim:    #fef2f2;
+      --radius:     10px;
+      --radius-sm:  6px;
+      --shadow:     0 1px 3px rgba(0,0,0,0.06);
+      --shadow-md:  0 4px 16px rgba(0,0,0,0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Pretendard', -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text-1);
+      min-height: 100vh;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    /* ══ 헤더 1: 로고 + 네비 ══ */
+    .header-main {
+      background: var(--green-dark);
+      height: 52px;
+      display: flex;
+      align-items: center;
+      padding: 0 28px;
+      gap: 32px;
+    }
+
+    .logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .logo-icon {
+      width: 30px;
+      height: 30px;
+      background: rgba(255,255,255,0.15);
+      border-radius: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+    }
+
+    .logo-text {
+      font-size: 16px;
+      font-weight: 800;
+      color: white;
+      letter-spacing: -0.3px;
+    }
+
+    .logo-text span {
+      color: var(--green-nav);
+    }
+
+    .logo-role {
+      font-size: 11px;
+      color: rgba(255,255,255,0.45);
+      font-weight: 400;
+      margin-left: 2px;
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      flex: 1;
+      justify-content: center;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 12.5px;
+      font-weight: 500;
+      color: rgba(255,255,255,0.6);
+      cursor: pointer;
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+
+    .nav-item:hover { background: rgba(255,255,255,0.08); color: white; }
+
+    .nav-item.active {
+      background: rgba(255,255,255,0.15);
+      color: white;
+      font-weight: 600;
+      border-bottom: 2px solid var(--green-nav);
+    }
+
+    .nav-icon { font-size: 13px; opacity: 0.8; }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .report-btn {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 14px;
+      background: var(--green-nav);
+      color: var(--green-dark);
+      border: none;
+      border-radius: var(--radius-sm);
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: 'Pretendard', sans-serif;
+      transition: opacity 0.15s;
+    }
+
+    .report-btn:hover { opacity: 0.88; }
+
+    /* ══ 헤더 2: 정보바 ══ */
+    .header-info {
+      background: var(--green-mid);
+      height: 34px;
+      display: flex;
+      align-items: center;
+      padding: 0 28px;
+      gap: 0;
+    }
+
+    .info-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0 20px;
+      font-size: 11.5px;
+      color: rgba(255,255,255,0.65);
+      border-right: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .info-item:first-child { padding-left: 0; }
+    .info-item:last-child  { border-right: none; }
+
+    .info-label { color: rgba(255,255,255,0.4); }
+
+    .info-val {
+      color: white;
+      font-weight: 600;
+    }
+
+    /* ══ 메인 ══ */
+    .main {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 10px 24px 16px;
+    }
+
+    /* ── 페이지 헤더 ── */
+    .page-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .page-header-left {}
+
+    .page-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text-1);
+      letter-spacing: -0.5px;
+      margin-bottom: 1px;
+    }
+
+    .page-subtitle {
+      font-size: 10.5px;
+      color: var(--text-3);
+    }
+
+    .page-header-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .year-btn {
+      padding: 5px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-3);
+      cursor: pointer;
+      font-family: 'Pretendard', sans-serif;
+    }
+
+    .year-btn.active {
+      background: var(--green-dark);
+      color: white;
+      border-color: var(--green-dark);
+    }
+
+    .quarter-select {
+      padding: 5px 28px 5px 10px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      font-size: 12px;
+      color: var(--text-2);
+      font-family: 'Pretendard', sans-serif;
+      outline: none;
+      cursor: pointer;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%239c9c96' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 8px center;
+    }
+
+    /* ── 알림 배너 ── */
+    .alert-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 12px;
+      background: var(--amber-dim);
+      border: 1px solid #fde68a;
+      border-radius: var(--radius-sm);
+      margin-bottom: 8px;
+      font-size: 12px;
+      color: #92400e;
+    }
+
+    .alert-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--amber);
+      flex-shrink: 0;
+    }
+
+    .alert-btn {
+      margin-left: auto;
+      padding: 4px 12px;
+      background: var(--amber);
+      color: white;
+      border: none;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: 'Pretendard', sans-serif;
+      white-space: nowrap;
+    }
+
+    /* ══ KPI 4개 ══ */
+    .section-label {
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-3);
+      margin-bottom: 4px;
+    }
+
+    .kpi-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 8px 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .kpi-card.featured {
+      background: var(--green-dark);
+      border-color: var(--green-dark);
+    }
+
+    .kpi-label {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-2);
+      letter-spacing: -0.1px;
+      margin-bottom: 2px;
+    }
+
+    .kpi-card.featured .kpi-label { color: rgba(255,255,255,0.55); }
+
+    .kpi-trend {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 9.5px;
+      font-weight: 600;
+      padding: 1px 5px;
+      border-radius: 20px;
+      margin-bottom: 2px;
+    }
+
+    .trend-up   { background: var(--green-dim); color: var(--green); }
+    .trend-warn { background: var(--amber-dim); color: var(--amber); }
+    .trend-bad  { background: var(--red-dim);   color: var(--red);   }
+    .trend-dark { background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.75); }
+
+    .kpi-number {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -1px;
+      line-height: 1;
+      color: var(--text-1);
+      margin-bottom: 1px;
+    }
+
+    .kpi-card.featured .kpi-number { color: white; }
+
+    .kpi-unit { font-size: 11px; font-weight: 600; letter-spacing: 0; }
+
+    .kpi-desc {
+      font-size: 9.5px;
+      color: var(--text-3);
+      line-height: 1.4;
+    }
+
+    .kpi-card.featured .kpi-desc { color: rgba(255,255,255,0.4); }
+
+    .kpi-bar-bg {
+      width: 100%;
+      height: 2px;
+      background: rgba(0,0,0,0.05);
+      border-radius: 99px;
+      margin-top: 5px;
+      overflow: hidden;
+    }
+
+    .kpi-card.featured .kpi-bar-bg { background: rgba(255,255,255,0.1); }
+
+    .kpi-bar-fill {
+      height: 100%;
+      border-radius: 99px;
+    }
+
+    /* 법정교육 카드 강조 */
+    .legal-status {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      margin-top: 10px;
+    }
+
+    .legal-ok   { color: var(--green); }
+    .legal-warn { color: var(--amber); }
+
+    /* ══ 중단 2컬럼 ══ */
+    .mid-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .trend-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      height: fit-content;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .card-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-1);
+      margin-bottom: 2px;
+    }
+
+    .card-sub { font-size: 11px; color: var(--text-3); }
+
+    .filter-group { display: flex; gap: 4px; }
+
+    .filter-tag {
+      padding: 3px 9px;
+      border-radius: 20px;
+      font-size: 10.5px;
+      font-weight: 500;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-3);
+      cursor: pointer;
+    }
+
+    .filter-tag.active {
+      background: var(--green-dark);
+      color: white;
+      border-color: var(--green-dark);
+    }
+
+    /* 바 차트 */
+    .bar-chart {
+      display: flex;
+      align-items: flex-end;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .bar-group {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .bar-wrap {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      flex: 1;
+      gap: 3px;
+    }
+
+    .bar-val {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-2);
+    }
+
+    .bar-body {
+      width: 100%;
+      border-radius: 4px 4px 0 0;
+    }
+
+    .bar-body.current { background: var(--green-dark); }
+    .bar-body.prev    { background: #d1d5c8; }
+
+    .bar-label {
+      font-size: 9.5px;
+      color: var(--text-3);
+      text-align: center;
+      line-height: 1.3;
+    }
+
+    .bar-label.current-label { color: var(--green-dark); font-weight: 700; }
+
+    .chart-legend {
+      display: flex;
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 10.5px;
+      color: var(--text-3);
+    }
+
+    .legend-dot {
+      width: 8px; height: 8px;
+      border-radius: 2px;
+    }
+
+    /* 자발적 학습 */
+    .vol-list { display: flex; flex-direction: column; gap: 8px; }
+
+    .vol-item { display: flex; flex-direction: column; gap: 4px; }
+
+    .vol-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .vol-name { font-size: 12px; font-weight: 600; color: var(--text-2); }
+    .vol-pct  { font-size: 13px; font-weight: 700; color: var(--text-1); }
+
+    .vol-bar-bg {
+      width: 100%;
+      height: 3px;
+      background: var(--border-2);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .vol-bar-fill { height: 100%; border-radius: 99px; }
+    .vol-note { font-size: 10.5px; color: var(--text-3); }
+
+    /* ══ 하단 3컬럼 ══ */
+    .bottom-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 14px;
+    }
+
+    .bottom-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .bottom-card-header {
+      padding: 8px 16px;
+      border-bottom: 1px solid var(--border-2);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    .bottom-card-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-1);
+    }
+
+    .bottom-card-action {
+      font-size: 11px;
+      color: var(--green-mid);
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .scroll-body { overflow-y: auto; flex: 1; }
+
+    /* 법인 테이블 */
+    .corp-table { width: 100%; border-collapse: collapse; }
+
+    .corp-table th {
+      padding: 5px 16px;
+      font-size: 9.5px;
+      font-weight: 700;
+      color: var(--text-3);
+      text-align: left;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border-2);
+    }
+
+    .corp-table th.r { text-align: right; }
+
+    .corp-table td {
+      padding: 6px 16px;
+      font-size: 12px;
+      color: var(--text-1);
+      border-bottom: 1px solid var(--border-2);
+      vertical-align: middle;
+    }
+
+    .corp-table tr:last-child td { border-bottom: none; }
+    .corp-table tr:hover td { background: var(--bg); }
+    .corp-table td.r { text-align: right; }
+    .corp-table td.num { font-weight: 600; }
+
+    .status-dot {
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      display: inline-block;
+      margin-right: 5px;
+      vertical-align: middle;
+    }
+
+    .dot-green { background: var(--green); }
+    .dot-amber { background: var(--amber); }
+    .dot-red   { background: var(--red); }
+
+    /* 콘텐츠 리스트 */
+    .content-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 16px;
+      border-bottom: 1px solid var(--border-2);
+      transition: background 0.1s;
+    }
+
+    .content-item:last-child { border-bottom: none; }
+    .content-item:hover { background: var(--bg); }
+
+    .content-rank {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--text-3);
+      width: 14px;
+      flex-shrink: 0;
+    }
+
+    .content-rank.top { color: var(--green-dark); }
+
+    .content-body { flex: 1; min-width: 0; }
+
+    .content-name {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-1);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-bottom: 1px;
+    }
+
+    .content-meta { font-size: 10px; color: var(--text-3); }
+
+    .content-pct {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-2);
+      flex-shrink: 0;
+    }
+
+    /* 랭킹 */
+    .rank-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 16px;
+      border-bottom: 1px solid var(--border-2);
+      transition: background 0.1s;
+    }
+
+    .rank-item:last-child { border-bottom: none; }
+    .rank-item:hover { background: var(--bg); }
+
+    .rank-num {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--text-3);
+      width: 14px;
+      flex-shrink: 0;
+    }
+
+    .rank-num.top { color: var(--green-dark); }
+
+    .rank-body { flex: 1; min-width: 0; }
+
+    .rank-name {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-1);
+      margin-bottom: 1px;
+    }
+
+    .rank-corp {
+      font-size: 10px;
+      color: var(--text-3);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .rank-hours { font-size: 12px; font-weight: 700; color: var(--text-2); flex-shrink: 0; }
+
+    .badge {
+      font-size: 9.5px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+
+    .badge-elite   { background: var(--green-dark); color: white; }
+    .badge-learner { background: var(--border); color: var(--text-2); }
+
+    .tag-note {
+      padding: 5px 16px;
+      font-size: 10px;
+      color: var(--text-3);
+      border-top: 1px solid var(--border-2);
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══ 헤더 1: 로고 + 네비 ══ -->
+<header class="header-main">
+  <div class="logo-wrap">
+    <div class="logo-icon">🎓</div>
+    <div>
+      <span class="logo-text">배움<span>터</span></span>
+      <span class="logo-role">관리자</span>
+    </div>
+  </div>
+
+  <nav class="header-nav">
+    <div class="nav-item active">
+      <span class="nav-icon">📊</span> 전체학습현황
+    </div>
+    <div class="nav-item">
+      <span class="nav-icon">👥</span> 학습자관리
+    </div>
+    <div class="nav-item">
+      <span class="nav-icon">📋</span> 법정의무교육
+    </div>
+    <div class="nav-item">
+      <span class="nav-icon">✏️</span> 콘텐츠 입력
+    </div>
+    <div class="nav-item">
+      <span class="nav-icon">⚙️</span> 설정
+    </div>
+  </nav>
+
+  <div class="header-actions">
+    <button class="report-btn">📄 교육결과보고서</button>
+  </div>
+</header>
+
+<!-- ══ 헤더 2: 정보바 ══ -->
+<div class="header-info">
+  <div class="info-item">
+    <span class="info-label">법인명</span>
+    <span class="info-val">한맥가족</span>
+  </div>
+  <div class="info-item">
+    <span class="info-label">전체 학습자 수</span>
+    <span class="info-val">3,000명</span>
+  </div>
+  <div class="info-item">
+    <span class="info-label">법정의무교육 기간</span>
+    <span class="info-val">2026.04.13 ~ 2026.12.31</span>
+  </div>
+  <div class="info-item" style="margin-left:auto; border-right:none;">
+    <span id="hdr-date" style="color:rgba(255,255,255,0.45); font-size:11px;"></span>
+  </div>
+</div>
+
+<!-- ══ 메인 ══ -->
+<main class="main">
+
+  <!-- 페이지 헤더 -->
+  <div class="page-header">
+    <div class="page-header-left">
+      <div class="page-title">전체 학습현황</div>
+      <div class="page-subtitle">법정의무교육 기간: 2026.04.13 ~ 2026.12.31</div>
+    </div>
+    <div class="page-header-right">
+      <button class="year-btn">2025년</button>
+      <button class="year-btn active">2026년</button>
+      <select class="quarter-select">
+        <option>1분기 (1~3월)</option>
+        <option selected>2분기 (4~6월)</option>
+        <option>3분기 (7~9월)</option>
+        <option>4분기 (10~12월)</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- ══ KPI 4개 ══ -->
+  <div class="section-label">이번 분기 핵심 지표</div>
+  <div class="kpi-row">
+
+    <!-- KPI 1: 전체 접속률 -->
+    <div class="kpi-card featured">
+      <div class="kpi-label">전체 접속률</div>
+      <div class="kpi-trend trend-dark">▲ 12%p 전분기 대비</div>
+      <div class="kpi-number">72<span class="kpi-unit">%</span></div>
+      <div class="kpi-desc">3,000명 중 2,160명 · 법인별 40~82%</div>
+      <div class="kpi-bar-bg"><div class="kpi-bar-fill" style="width:72%; background:var(--green-nav);"></div></div>
+    </div>
+
+    <!-- KPI 2: 법정의무교육 이수율 -->
+    <div class="kpi-card">
+      <div class="kpi-label">법정의무교육 이수율</div>
+      <div class="kpi-trend trend-warn">미이수 88명 잔여</div>
+      <div class="kpi-number" style="color:var(--green);">78<span class="kpi-unit" style="color:var(--green);">%</span></div>
+      <div class="kpi-desc">이수 312명 / 전체 400명</div>
+      <div class="kpi-bar-bg"><div class="kpi-bar-fill" style="width:78%; background:var(--green);"></div></div>
+      <div class="legal-status legal-warn">⚠ 목표까지 22% 남음</div>
+    </div>
+
+    <!-- KPI 3: 마이클래스 (설정률 + 달성률 통합) -->
+    <div class="kpi-card">
+      <div class="kpi-label">마이클래스</div>
+      <div class="kpi-trend trend-up">▲ 전분기 대비 개선</div>
+      <div style="display:flex; align-items:flex-end; gap:12px; margin-bottom:4px;">
+        <div>
+          <div style="font-size:9px; color:var(--text-3); margin-bottom:1px;">목표 설정률</div>
+          <div class="kpi-number" style="font-size:18px; color:var(--blue);">72.5<span class="kpi-unit" style="font-size:10px; color:var(--blue);">%</span></div>
+        </div>
+        <div style="width:1px; height:24px; background:var(--border); flex-shrink:0;"></div>
+        <div>
+          <div style="font-size:9px; color:var(--text-3); margin-bottom:1px;">목표 달성률</div>
+          <div class="kpi-number" style="font-size:18px; color:var(--amber);">48.3<span class="kpi-unit" style="font-size:10px; color:var(--amber);">%</span></div>
+        </div>
+      </div>
+      <div class="kpi-desc">설정 2,175명 · 달성 1,050명</div>
+      <button onclick="openMcModal()" style="display:inline-flex; align-items:center; gap:4px; margin-top:8px; padding:4px 10px; background:transparent; border:1px solid var(--border); border-radius:5px; font-size:11px; font-weight:600; color:var(--text-2); cursor:pointer; font-family:Pretendard,sans-serif; transition:all 0.15s;" onmouseover="this.style.borderColor='var(--green-dark)';this.style.color='var(--green-dark)';" onmouseout="this.style.borderColor='var(--border)';this.style.color='var(--text-2)';">상세보기 →</button>
+      <div class="kpi-bar-bg"><div class="kpi-bar-fill" style="width:72.5%; background:var(--blue);"></div></div>
+    </div>
+
+    <!-- KPI 4: 자발적 콘텐츠 완주율 -->
+    <div class="kpi-card">
+      <div class="kpi-label">자발적 콘텐츠 완주율</div>
+      <div class="kpi-trend trend-up">▲ 6%p 전분기 대비</div>
+      <div class="kpi-number">34<span class="kpi-unit">%</span></div>
+      <div class="kpi-desc">인사이트·리더십·비즈트렌드<br>1편 이상 완주한 학습자 비율</div>
+      <div class="kpi-bar-bg"><div class="kpi-bar-fill" style="width:34%; background:var(--amber);"></div></div>
+    </div>
+
+  </div>
+
+
+  <!-- ══ 중단: 접속 현황 (하나의 카드) ══ -->
+  <div class="section-label" style="margin-top:14px;">접속 현황 상세</div>
+  <div class="trend-card" style="display:block; padding:14px 18px;">
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px; align-items:stretch;">
+
+      <!-- 좌: 법인별 접속률 -->
+      <div style="display:flex; flex-direction:column; justify-content:space-between;">
+        <!-- 헤더: 제목 + 기간 필터 -->
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
+          <div style="font-size:12.5px; font-weight:700; color:var(--text-1);">법인별 접속률</div>
+          <div style="display:flex; align-items:center; gap:5px;">
+            <span style="font-size:10px; font-weight:600; color:var(--text-3);">기간</span>
+            <div style="position:relative; display:flex; align-items:center;">
+              <span style="position:absolute; left:6px; font-size:10px; pointer-events:none;">📅</span>
+              <input type="date" id="corp-from" style="padding:3px 6px 3px 22px; border:1px solid var(--border); border-radius:5px; font-size:10.5px; font-family:'Pretendard',sans-serif; color:var(--text-2); background:var(--surface); outline:none; width:118px;" />
+            </div>
+            <span style="font-size:10px; color:var(--text-3);">~</span>
+            <div style="position:relative; display:flex; align-items:center;">
+              <span style="position:absolute; left:6px; font-size:10px; pointer-events:none;">📅</span>
+              <input type="date" id="corp-to" style="padding:3px 6px 3px 22px; border:1px solid var(--border); border-radius:5px; font-size:10.5px; font-family:'Pretendard',sans-serif; color:var(--text-2); background:var(--surface); outline:none; width:118px;" />
+            </div>
+          </div>
+        </div>
+
+        <table class="corp-table" style="table-layout:fixed; width:100%;">
+          <thead>
+            <tr>
+              <th style="width:28%;">법인</th>
+              <th class="r" style="width:18%;">전체</th>
+              <th class="r" style="width:16%;">접속률</th>
+              <th class="r" style="width:18%;">미접속</th>
+              <th class="r" style="width:20%;">전분기 대비</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="height:28px;">
+              <td><span class="status-dot dot-green"></span>한맥기술</td>
+              <td class="r" style="color:var(--text-3); font-size:11.5px;">120명</td>
+              <td class="r num">82%</td>
+              <td class="r" style="color:var(--text-3);">22명</td>
+              <td class="r"><span style="color:var(--green); font-size:11px; font-weight:700;">▲ 8%p</span></td>
+            </tr>
+            <tr style="height:28px;">
+              <td><span class="status-dot dot-green"></span>바론컨설턴트</td>
+              <td class="r" style="color:var(--text-3); font-size:11.5px;">48명</td>
+              <td class="r num">79%</td>
+              <td class="r" style="color:var(--text-3);">10명</td>
+              <td class="r"><span style="color:var(--green); font-size:11px; font-weight:700;">▲ 5%p</span></td>
+            </tr>
+            <tr style="height:28px;">
+              <td><span class="status-dot dot-green"></span>PTC</td>
+              <td class="r" style="color:var(--text-3); font-size:11.5px;">35명</td>
+              <td class="r num">74%</td>
+              <td class="r" style="color:var(--text-3);">9명</td>
+              <td class="r"><span style="color:var(--green); font-size:11px; font-weight:700;">▲ 3%p</span></td>
+            </tr>
+            <tr style="height:28px;">
+              <td><span class="status-dot dot-green"></span>한라</td>
+              <td class="r" style="color:var(--text-3); font-size:11.5px;">78명</td>
+              <td class="r num">72%</td>
+              <td class="r" style="color:var(--text-3);">22명</td>
+              <td class="r"><span style="color:var(--green); font-size:11px; font-weight:700;">▲ 11%p</span></td>
+            </tr>
+            <tr style="height:28px;">
+              <td><span class="status-dot dot-amber"></span>삼안</td>
+              <td class="r" style="color:var(--text-3); font-size:11.5px;">95명</td>
+              <td class="r num">57%</td>
+              <td class="r" style="color:var(--amber);">41명</td>
+              <td class="r"><span style="color:var(--text-3); font-size:11px; font-weight:600;">— 0%p</span></td>
+            </tr>
+            <tr style="height:28px;">
+              <td><span class="status-dot dot-amber"></span>(주)장헌</td>
+              <td class="r" style="color:var(--text-3); font-size:11.5px;">41명</td>
+              <td class="r num">54%</td>
+              <td class="r" style="color:var(--amber);">19명</td>
+              <td class="r"><span style="color:var(--red); font-size:11px; font-weight:700;">▼ 4%p</span></td>
+            </tr>
+            <tr style="height:28px;">
+              <td><span class="status-dot dot-red"></span>장헌산업</td>
+              <td class="r" style="color:var(--text-3); font-size:11.5px;">62명</td>
+              <td class="r num">40%</td>
+              <td class="r" style="color:var(--red);">37명</td>
+              <td class="r"><span style="color:var(--red); font-size:11px; font-weight:700;">▼ 6%p</span></td>
+            </tr>
+          </tbody>
+        </table>
+        <div style="font-size:10px; color:var(--text-3); margin-top:8px; padding-top:8px; border-top:1px solid var(--border-2);">● 80%↑ 양호 &nbsp;● 60~79% 관찰 &nbsp;● 60%↓ 독려 필요</div>
+      </div>
+
+      <!-- 우: 빈도분포 + 시간대 + 접속방법 -->
+      <div style="display:flex; flex-direction:column; justify-content:space-between; gap:0;">
+
+        <!-- 접속 빈도 분포 -->
+        <div>
+          <div style="font-size:12.5px; font-weight:700; color:var(--text-1); margin-bottom:8px;">접속 학습자 빈도 분포</div>
+          <div style="display:flex; height:22px; border-radius:5px; overflow:hidden; gap:2px; margin-bottom:4px;">
+            <div class="hover-bar" data-tip="적극적 (8회↑): 2,248명 · 29%" style="width:29%; background:#2d6a4f; display:flex; align-items:center; justify-content:center; cursor:pointer; transition:opacity 0.15s;"><span style="font-size:10.5px; font-weight:700; color:white;">29%</span></div>
+            <div class="hover-bar" data-tip="보통 (4~7회): 2,790명 · 36%" style="width:36%; background:#52b788; display:flex; align-items:center; justify-content:center; cursor:pointer; transition:opacity 0.15s;"><span style="font-size:10.5px; font-weight:700; color:white;">36%</span></div>
+            <div class="hover-bar" data-tip="저활용 (1~3회): 2,712명 · 35%" style="width:35%; background:#f97316; display:flex; align-items:center; justify-content:center; cursor:pointer; transition:opacity 0.15s;"><span style="font-size:10.5px; font-weight:700; color:white;">35%</span></div>
+          </div>
+          <div style="display:flex; gap:16px; font-size:11px; color:var(--text-2);">
+            <div style="display:flex; align-items:center; gap:5px;"><div style="width:8px;height:8px;border-radius:2px;background:#2d6a4f;"></div>적극적 <span style="color:var(--text-3);font-size:10px;">8회 이상</span></div>
+            <div style="display:flex; align-items:center; gap:5px;"><div style="width:8px;height:8px;border-radius:2px;background:#52b788;"></div>보통 <span style="color:var(--text-3);font-size:10px;">4~7회</span></div>
+            <div style="display:flex; align-items:center; gap:5px;"><div style="width:8px;height:8px;border-radius:2px;background:#f97316;"></div>저활용 <span style="color:var(--text-3);font-size:10px;">1~3회</span></div>
+          </div>
+        </div>
+
+        <div style="height:1px; background:var(--border-2);"></div>
+
+        <!-- 접속 시간대 -->
+        <div>
+          <div style="font-size:12.5px; font-weight:700; color:var(--text-1); margin-bottom:8px;">접속 시간대</div>
+          <div style="display:flex; height:22px; border-radius:5px; overflow:hidden; gap:2px; margin-bottom:4px;">
+            <div class="hover-bar" data-tip="권장시간 (출근 전·점심·퇴근 후): 68%" style="width:68%; background:var(--green-dark); display:flex; align-items:center; justify-content:center; cursor:pointer; transition:opacity 0.15s;"><span style="font-size:10.5px; font-weight:700; color:white;">68%</span></div>
+            <div class="hover-bar" data-tip="업무시간 (09:00~18:00): 32%" style="width:32%; background:#e5e7eb; display:flex; align-items:center; justify-content:center; cursor:pointer; transition:opacity 0.15s;"><span style="font-size:10.5px; font-weight:700; color:var(--text-2);">32%</span></div>
+          </div>
+          <div style="display:flex; gap:16px; font-size:11px; color:var(--text-2);">
+            <div style="display:flex; align-items:center; gap:5px;"><div style="width:8px;height:8px;border-radius:2px;background:var(--green-dark);"></div>권장시간 <span style="color:var(--text-3);font-size:10px;">출근 전·점심·퇴근 후</span></div>
+            <div style="display:flex; align-items:center; gap:5px;"><div style="width:8px;height:8px;border-radius:2px;background:#e5e7eb;"></div>업무시간 <span style="color:var(--text-3);font-size:10px;">09:00~18:00</span></div>
+          </div>
+        </div>
+
+        <div style="height:1px; background:var(--border-2);"></div>
+
+        <!-- 접속 방법 -->
+        <div>
+          <div style="font-size:12.5px; font-weight:700; color:var(--text-1); margin-bottom:8px;">접속 방법</div>
+          <div style="display:flex; height:22px; border-radius:5px; overflow:hidden; gap:2px; margin-bottom:4px;">
+            <div class="hover-bar" data-tip="PC: 61%" style="width:61%; background:var(--green-dark); display:flex; align-items:center; justify-content:center; cursor:pointer; transition:opacity 0.15s;"><span style="font-size:10.5px; font-weight:700; color:white;">61%</span></div>
+            <div class="hover-bar" data-tip="모바일: 39%" style="width:39%; background:#52b788; display:flex; align-items:center; justify-content:center; cursor:pointer; transition:opacity 0.15s;"><span style="font-size:10.5px; font-weight:700; color:white;">39%</span></div>
+          </div>
+          <div style="display:flex; gap:16px; font-size:11px; color:var(--text-2);">
+            <div style="display:flex; align-items:center; gap:5px;"><div style="width:8px;height:8px;border-radius:2px;background:var(--green-dark);"></div>PC</div>
+            <div style="display:flex; align-items:center; gap:5px;"><div style="width:8px;height:8px;border-radius:2px;background:#52b788;"></div>모바일</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- 호버 툴팁 -->
+  <div id="bar-tooltip" style="display:none; position:fixed; background:#1a1a18; color:#ffffff; font-size:11px; font-weight:600; padding:6px 11px; border-radius:6px; pointer-events:none; z-index:300; white-space:nowrap; box-shadow:0 4px 12px rgba(0,0,0,0.3); border:1px solid rgba(255,255,255,0.08);"></div>
+
+
+  <!-- ══ 하단: 콘텐츠 이용 현황 ══ -->
+  <div class="section-label" style="margin-top:14px;">콘텐츠 이용 현황</div>
+
+  <div class="bottom-card" style="padding:0; overflow:hidden; margin-bottom:16px;">
+    <div style="display:grid; grid-template-columns:1fr 1.8fr;">
+
+      <!-- 좌: 카테고리별 이용 현황 -->
+      <div style="padding:12px 16px; border-right:1px solid var(--border-2);">
+        <div style="font-size:11.5px; font-weight:700; color:var(--text-1); margin-bottom:10px;">카테고리별 이용 현황</div>
+        <div style="display:flex; flex-direction:column; gap:8px;">
+
+          <div style="padding:8px 10px; background:var(--bg); border-radius:var(--radius-sm); border:1px solid var(--border-2);">
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:4px;">
+              <div style="display:flex; align-items:center; gap:5px;">
+                <div style="width:18px; height:18px; border-radius:4px; background:#eef2ff; display:flex; align-items:center; justify-content:center; font-size:9px;">🎓</div>
+                <div style="font-size:11px; font-weight:700; color:var(--text-1);">마이클래스</div>
+              </div>
+              <span style="font-size:9px; background:var(--green-dim); color:var(--green); padding:1px 5px; border-radius:20px; font-weight:600;">+4편</span>
+            </div>
+            <div style="display:flex; align-items:baseline; gap:6px; margin-bottom:4px;">
+              <div style="font-size:17px; font-weight:800; color:var(--blue); letter-spacing:-0.5px; line-height:1;">42.5<span style="font-size:11px;">%</span></div>
+              <div style="font-size:9.5px; color:var(--text-3);">시청수 20,412회</div>
+            </div>
+            <div style="height:3px; background:var(--border); border-radius:99px; overflow:hidden;"><div style="width:42.5%; height:100%; background:var(--blue); border-radius:99px;"></div></div>
+          </div>
+
+          <div style="padding:8px 10px; background:var(--bg); border-radius:var(--radius-sm); border:1px solid var(--border-2);">
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:4px;">
+              <div style="display:flex; align-items:center; gap:5px;">
+                <div style="width:18px; height:18px; border-radius:4px; background:var(--green-dim); display:flex; align-items:center; justify-content:center; font-size:9px;">💡</div>
+                <div style="font-size:11px; font-weight:700; color:var(--text-1);">인사이트</div>
+              </div>
+              <span style="font-size:9px; background:var(--green-dim); color:var(--green); padding:1px 5px; border-radius:20px; font-weight:600;">+7편</span>
+            </div>
+            <div style="display:flex; align-items:baseline; gap:6px; margin-bottom:4px;">
+              <div style="font-size:17px; font-weight:800; color:var(--green); letter-spacing:-0.5px; line-height:1;">28.7<span style="font-size:11px;">%</span></div>
+              <div style="font-size:9.5px; color:var(--text-3);">시청수 13,786회</div>
+            </div>
+            <div style="height:3px; background:var(--border); border-radius:99px; overflow:hidden;"><div style="width:28.7%; height:100%; background:var(--green); border-radius:99px;"></div></div>
+          </div>
+
+          <div style="padding:8px 10px; background:var(--bg); border-radius:var(--radius-sm); border:1px solid var(--border-2);">
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:4px;">
+              <div style="display:flex; align-items:center; gap:5px;">
+                <div style="width:18px; height:18px; border-radius:4px; background:#f5f3ff; display:flex; align-items:center; justify-content:center; font-size:9px;">👔</div>
+                <div style="font-size:11px; font-weight:700; color:var(--text-1);">리더십</div>
+              </div>
+              <span style="font-size:9px; background:var(--green-dim); color:var(--green); padding:1px 5px; border-radius:20px; font-weight:600;">+3편</span>
+            </div>
+            <div style="display:flex; align-items:baseline; gap:6px; margin-bottom:4px;">
+              <div style="font-size:17px; font-weight:800; color:#7c3aed; letter-spacing:-0.5px; line-height:1;">17.4<span style="font-size:11px;">%</span></div>
+              <div style="font-size:9.5px; color:var(--text-3);">시청수 8,365회</div>
+            </div>
+            <div style="height:3px; background:var(--border); border-radius:99px; overflow:hidden;"><div style="width:17.4%; height:100%; background:#7c3aed; border-radius:99px;"></div></div>
+          </div>
+
+          <div style="padding:8px 10px; background:var(--bg); border-radius:var(--radius-sm); border:1px solid var(--border-2);">
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:4px;">
+              <div style="display:flex; align-items:center; gap:5px;">
+                <div style="width:18px; height:18px; border-radius:4px; background:var(--amber-dim); display:flex; align-items:center; justify-content:center; font-size:9px;">📈</div>
+                <div style="font-size:11px; font-weight:700; color:var(--text-1);">비즈트렌드</div>
+              </div>
+              <span style="font-size:9px; background:var(--green-dim); color:var(--green); padding:1px 5px; border-radius:20px; font-weight:600;">+5편</span>
+            </div>
+            <div style="display:flex; align-items:baseline; gap:6px; margin-bottom:4px;">
+              <div style="font-size:17px; font-weight:800; color:var(--amber); letter-spacing:-0.5px; line-height:1;">11.4<span style="font-size:11px;">%</span></div>
+              <div style="font-size:9.5px; color:var(--text-3);">시청수 5,454회</div>
+            </div>
+            <div style="height:3px; background:var(--border); border-radius:99px; overflow:hidden;"><div style="width:11.4%; height:100%; background:var(--amber); border-radius:99px;"></div></div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- 우: 가장 많이 본 콘텐츠 -->
+      <div style="display:flex; flex-direction:column;">
+        <div style="display:flex; align-items:center; justify-content:space-between; padding:10px 16px 8px; border-bottom:1px solid var(--border-2);">
+          <div style="font-size:11.5px; font-weight:700; color:var(--text-1);">가장 많이 본 콘텐츠</div>
+          <div class="filter-group">
+            <span class="filter-tag active">전체</span>
+            <span class="filter-tag">마이클래스</span>
+            <span class="filter-tag">인사이트</span>
+            <span class="filter-tag">리더십</span>
+            <span class="filter-tag">비즈트렌드</span>
+          </div>
+        </div>
+        <table class="corp-table">
+          <thead>
+            <tr>
+              <th style="width:28px; text-align:center;">순위</th>
+              <th>영상명</th>
+              <th class="r">카테고리</th>
+              <th class="r">시청수</th>
+              <th class="r">완주율</th>
+              <th class="r">반응수</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="height:32px;"><td style="text-align:center; font-size:11px; font-weight:800; color:var(--green-dark);">1</td><td style="font-size:11.5px; font-weight:500; color:var(--text-1);">생성형 AI로 업무 생산성 높이기</td><td class="r"><span style="font-size:9px; background:#eef2ff; color:var(--blue); padding:1px 5px; border-radius:20px; font-weight:600;">마이클래스</span></td><td class="r num">15,230</td><td class="r num" style="color:var(--green-dark);">82.6%</td><td class="r num">124</td></tr>
+            <tr style="height:32px;"><td style="text-align:center; font-size:11px; font-weight:800; color:var(--green-dark);">2</td><td style="font-size:11.5px; font-weight:500; color:var(--text-1);">리더의 소통 기술 5가지</td><td class="r"><span style="font-size:9px; background:#f5f3ff; color:#7c3aed; padding:1px 5px; border-radius:20px; font-weight:600;">리더십</span></td><td class="r num">12,045</td><td class="r num" style="color:var(--green-dark);">76.3%</td><td class="r num">98</td></tr>
+            <tr style="height:32px;"><td style="text-align:center; font-size:11px; font-weight:800; color:var(--green-dark);">3</td><td style="font-size:11.5px; font-weight:500; color:var(--text-1);">2024년 글로벌 비즈니스 트렌드</td><td class="r"><span style="font-size:9px; background:var(--amber-dim); color:var(--amber); padding:1px 5px; border-radius:20px; font-weight:600;">비즈트렌드</span></td><td class="r num">9,842</td><td class="r num" style="color:var(--green-mid);">71.8%</td><td class="r num">76</td></tr>
+            <tr style="height:32px;"><td style="text-align:center; font-size:11px; font-weight:800; color:var(--text-3);">4</td><td style="font-size:11.5px; font-weight:500; color:var(--text-1);">성과를 만드는 시간 관리 전략</td><td class="r"><span style="font-size:9px; background:#eef2ff; color:var(--blue); padding:1px 5px; border-radius:20px; font-weight:600;">마이클래스</span></td><td class="r num">8,631</td><td class="r num">68.4%</td><td class="r num">52</td></tr>
+            <tr style="height:32px;"><td style="text-align:center; font-size:11px; font-weight:800; color:var(--text-3);">5</td><td style="font-size:11.5px; font-weight:500; color:var(--text-1);">데이터로 의사결정하는 법</td><td class="r"><span style="font-size:9px; background:var(--green-dim); color:var(--green); padding:1px 5px; border-radius:20px; font-weight:600;">인사이트</span></td><td class="r num">7,321</td><td class="r num">63.2%</td><td class="r num">41</td></tr>
+            <tr style="height:32px;"><td style="text-align:center; font-size:11px; font-weight:800; color:var(--text-3);">6</td><td style="font-size:11.5px; font-weight:500; color:var(--text-1);">변화에 강한 팀 만들기</td><td class="r"><span style="font-size:9px; background:#f5f3ff; color:#7c3aed; padding:1px 5px; border-radius:20px; font-weight:600;">리더십</span></td><td class="r num">6,812</td><td class="r num">61.0%</td><td class="r num">38</td></tr>
+            <tr style="height:32px;"><td style="text-align:center; font-size:11px; font-weight:800; color:var(--text-3);">7</td><td style="font-size:11.5px; font-weight:500; color:var(--text-1);">협업 툴 200% 활용법</td><td class="r"><span style="font-size:9px; background:var(--green-dim); color:var(--green); padding:1px 5px; border-radius:20px; font-weight:600;">인사이트</span></td><td class="r num">5,490</td><td class="r num">58.3%</td><td class="r num">29</td></tr>
+          </tbody>
+        </table>
+        <div class="tag-note" style="padding:6px 16px;">시청수 기준 정렬 · 반응수 = 댓글 + 한줄소감문 · +N편은 이번 분기 신규 등록 콘텐츠</div>
+      </div>
+
+    </div>
+  </div>
+
+</main>
+<!-- ══ 마이클래스 상세 팝업 ══ -->
+<div id="mc-modal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.4); backdrop-filter:blur(3px); z-index:500; align-items:center; justify-content:center;">
+  <div style="background:var(--bg); border-radius:14px; width:720px; max-width:96vw; max-height:90vh; overflow:hidden; display:flex; flex-direction:column; box-shadow:0 20px 60px rgba(0,0,0,0.2);">
+
+    <!-- 팝업 헤더 -->
+    <div style="background:var(--surface); display:flex; align-items:center; justify-content:space-between; padding:16px 22px 14px; border-bottom:1px solid var(--border);">
+      <div>
+        <div style="font-size:15px; font-weight:800; color:var(--text-1); letter-spacing:-0.3px;">마이클래스 현황</div>
+        <div style="font-size:11px; color:var(--text-3); margin-top:2px;">이번 분기 마이클래스 목표 선택 및 달성 현황을 확인할 수 있습니다.</div>
+      </div>
+      <div style="display:flex; align-items:center; gap:8px;">
+        <!-- 분기 선택 -->
+        <div style="display:flex; align-items:center; gap:4px; padding:5px 10px; border:1px solid var(--border); border-radius:6px; background:var(--surface); font-size:11px; color:var(--text-2);">
+          📅 2024년 2분기 (4~6월)
+          <span style="color:var(--text-3); font-size:10px;">▾</span>
+        </div>
+        <div style="width:26px; height:26px; border:1px solid var(--border); border-radius:6px; display:flex; align-items:center; justify-content:center; cursor:pointer; font-size:12px; color:var(--text-3);">↺</div>
+        <button onclick="closeMcModal()" style="width:26px; height:26px; border-radius:6px; border:1px solid var(--border); background:transparent; cursor:pointer; font-size:13px; color:var(--text-3); display:flex; align-items:center; justify-content:center;">✕</button>
+      </div>
+    </div>
+
+    <!-- KPI 3개 -->
+    <div style="background:var(--surface); display:grid; grid-template-columns:1fr 1fr 1fr; gap:1px; border-bottom:1px solid var(--border);">
+      <!-- 목표 선택률 -->
+      <div style="padding:14px 20px; border-right:1px solid var(--border);">
+        <div style="display:flex; align-items:center; gap:6px; margin-bottom:8px;">
+          <div style="width:28px; height:28px; border-radius:8px; background:#eef2ff; display:flex; align-items:center; justify-content:center; font-size:13px;">🎯</div>
+          <div style="font-size:11px; font-weight:600; color:var(--text-2);">목표 선택률</div>
+        </div>
+        <div style="font-size:28px; font-weight:800; color:var(--blue); letter-spacing:-1px; line-height:1; margin-bottom:4px;">72.5<span style="font-size:16px;">%</span></div>
+        <div style="font-size:10.5px; color:var(--text-3);">선택자 2,175명 / 전체 3,000명</div>
+      </div>
+      <!-- 목표 달성률 -->
+      <div style="padding:14px 20px; border-right:1px solid var(--border);">
+        <div style="display:flex; align-items:center; gap:6px; margin-bottom:8px;">
+          <div style="width:28px; height:28px; border-radius:8px; background:var(--green-dim); display:flex; align-items:center; justify-content:center; font-size:13px;">🏆</div>
+          <div style="font-size:11px; font-weight:600; color:var(--text-2);">목표 달성률</div>
+        </div>
+        <div style="font-size:28px; font-weight:800; color:var(--green); letter-spacing:-1px; line-height:1; margin-bottom:4px;">48.3<span style="font-size:16px;">%</span></div>
+        <div style="font-size:10.5px; color:var(--text-3);">달성자 1,050명 / 선택자 2,175명</div>
+      </div>
+      <!-- 미선택자 수 -->
+      <div style="padding:14px 20px;">
+        <div style="display:flex; align-items:center; gap:6px; margin-bottom:8px;">
+          <div style="width:28px; height:28px; border-radius:8px; background:var(--amber-dim); display:flex; align-items:center; justify-content:center; font-size:13px;">👥</div>
+          <div style="font-size:11px; font-weight:600; color:var(--text-2);">미선택자 수</div>
+        </div>
+        <div style="font-size:28px; font-weight:800; color:var(--amber); letter-spacing:-1px; line-height:1; margin-bottom:4px;">825<span style="font-size:16px;">명</span></div>
+        <div style="font-size:10.5px; color:var(--text-3);">전체 학습자의 27.5%</div>
+      </div>
+    </div>
+
+    <!-- 탭 -->
+    <div style="background:var(--surface); display:flex; border-bottom:1px solid var(--border); padding:0 22px;">
+      <div id="mc-tab-goal-btn" onclick="switchTab('goal')" style="padding:10px 16px; font-size:12px; font-weight:600; color:var(--blue); border-bottom:2px solid var(--blue); margin-bottom:-1px; cursor:pointer;">목표별 선택률</div>
+      <div id="mc-tab-corp-btn" onclick="switchTab('corp')" style="padding:10px 16px; font-size:12px; font-weight:500; color:var(--text-3); border-bottom:2px solid transparent; margin-bottom:-1px; cursor:pointer;">법인별 비교</div>
+    </div>
+
+    <!-- 탭 콘텐츠 -->
+    <div style="overflow-y:auto; flex:1; background:var(--surface);">
+
+      <!-- 목표별 선택률 탭 -->
+      <div id="mc-tab-goal">
+        <!-- 서브 헤더 -->
+        <div style="display:flex; justify-content:flex-end; padding:10px 22px 6px; font-size:10px; color:var(--text-3);">(단위: 명, %)</div>
+        <table style="width:100%; border-collapse:collapse;">
+          <thead>
+            <tr style="background:var(--bg); border-bottom:1px solid var(--border-2);">
+              <th style="padding:8px 22px; font-size:10px; font-weight:700; color:var(--text-3); text-align:center; width:44px;">순위</th>
+              <th style="padding:8px 10px; font-size:10px; font-weight:700; color:var(--text-3); text-align:left; width:28px;"></th>
+              <th style="padding:8px 10px; font-size:10px; font-weight:700; color:var(--text-3); text-align:left;">목표명</th>
+              <th style="padding:8px 22px; font-size:10px; font-weight:700; color:var(--text-3); text-align:right; width:80px;">선택 인원</th>
+              <th style="padding:8px 22px; font-size:10px; font-weight:700; color:var(--text-3); text-align:right; width:180px;">선택률</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom:1px solid var(--border-2); height:44px;">
+              <td style="padding:0 22px; text-align:center; font-size:13px; font-weight:800; color:var(--green-dark);">1</td>
+              <td style="padding:0 4px; font-size:13px;">🏭</td>
+              <td style="padding:0 10px; font-size:12.5px; font-weight:600; color:var(--text-1);">업무 생산성 향상</td>
+              <td style="padding:0 22px; text-align:right; font-size:12px; font-weight:600; color:var(--text-1);">1,286명</td>
+              <td style="padding:0 22px;">
+                <div style="display:flex; align-items:center; gap:8px; justify-content:flex-end;">
+                  <div style="flex:1; height:6px; background:var(--border-2); border-radius:99px; overflow:hidden; max-width:100px;"><div style="width:58.9%; height:100%; background:var(--blue); border-radius:99px;"></div></div>
+                  <span style="font-size:12px; font-weight:700; color:var(--blue); min-width:36px; text-align:right;">58.9%</span>
+                </div>
+              </td>
+            </tr>
+            <tr style="border-bottom:1px solid var(--border-2); height:44px;">
+              <td style="padding:0 22px; text-align:center; font-size:13px; font-weight:800; color:var(--green-dark);">2</td>
+              <td style="padding:0 4px; font-size:13px;">💬</td>
+              <td style="padding:0 10px; font-size:12.5px; font-weight:600; color:var(--text-1);">커뮤니케이션 스킬 강화</td>
+              <td style="padding:0 22px; text-align:right; font-size:12px; font-weight:600; color:var(--text-1);">1,152명</td>
+              <td style="padding:0 22px;">
+                <div style="display:flex; align-items:center; gap:8px; justify-content:flex-end;">
+                  <div style="flex:1; height:6px; background:var(--border-2); border-radius:99px; overflow:hidden; max-width:100px;"><div style="width:52.8%; height:100%; background:var(--blue); border-radius:99px;"></div></div>
+                  <span style="font-size:12px; font-weight:700; color:var(--blue); min-width:36px; text-align:right;">52.8%</span>
+                </div>
+              </td>
+            </tr>
+            <tr style="border-bottom:1px solid var(--border-2); height:44px;">
+              <td style="padding:0 22px; text-align:center; font-size:13px; font-weight:800; color:var(--green-mid);">3</td>
+              <td style="padding:0 4px; font-size:13px;">🎨</td>
+              <td style="padding:0 10px; font-size:12.5px; font-weight:600; color:var(--text-1);">디지털 매체 강화</td>
+              <td style="padding:0 22px; text-align:right; font-size:12px; font-weight:600; color:var(--text-1);">986명</td>
+              <td style="padding:0 22px;">
+                <div style="display:flex; align-items:center; gap:8px; justify-content:flex-end;">
+                  <div style="flex:1; height:6px; background:var(--border-2); border-radius:99px; overflow:hidden; max-width:100px;"><div style="width:45.2%; height:100%; background:var(--blue); border-radius:99px;"></div></div>
+                  <span style="font-size:12px; font-weight:700; color:var(--blue); min-width:36px; text-align:right;">45.2%</span>
+                </div>
+              </td>
+            </tr>
+            <tr style="border-bottom:1px solid var(--border-2); height:44px;">
+              <td style="padding:0 22px; text-align:center; font-size:13px; font-weight:700; color:var(--text-3);">4</td>
+              <td style="padding:0 4px; font-size:13px;">👔</td>
+              <td style="padding:0 10px; font-size:12.5px; font-weight:500; color:var(--text-2);">리더십 개발</td>
+              <td style="padding:0 22px; text-align:right; font-size:12px; font-weight:600; color:var(--text-2);">842명</td>
+              <td style="padding:0 22px;">
+                <div style="display:flex; align-items:center; gap:8px; justify-content:flex-end;">
+                  <div style="flex:1; height:6px; background:var(--border-2); border-radius:99px; overflow:hidden; max-width:100px;"><div style="width:38.6%; height:100%; background:var(--blue); border-radius:99px;"></div></div>
+                  <span style="font-size:12px; font-weight:700; color:var(--blue); min-width:36px; text-align:right;">38.6%</span>
+                </div>
+              </td>
+            </tr>
+            <tr style="border-bottom:1px solid var(--border-2); height:44px;">
+              <td style="padding:0 22px; text-align:center; font-size:13px; font-weight:700; color:var(--text-3);">5</td>
+              <td style="padding:0 4px; font-size:13px;">⭐</td>
+              <td style="padding:0 10px; font-size:12.5px; font-weight:500; color:var(--text-2);">고객 중심 사고</td>
+              <td style="padding:0 22px; text-align:right; font-size:12px; font-weight:600; color:var(--text-2);">768명</td>
+              <td style="padding:0 22px;">
+                <div style="display:flex; align-items:center; gap:8px; justify-content:flex-end;">
+                  <div style="flex:1; height:6px; background:var(--border-2); border-radius:99px; overflow:hidden; max-width:100px;"><div style="width:35.2%; height:100%; background:var(--blue); border-radius:99px;"></div></div>
+                  <span style="font-size:12px; font-weight:700; color:var(--blue); min-width:36px; text-align:right;">35.2%</span>
+                </div>
+              </td>
+            </tr>
+            <tr style="height:44px;">
+              <td style="padding:0 22px; text-align:center; font-size:13px; font-weight:700; color:var(--text-3);">6</td>
+              <td style="padding:0 4px; font-size:13px;">📊</td>
+              <td style="padding:0 10px; font-size:12.5px; font-weight:500; color:var(--text-2);">변화 관리 역량</td>
+              <td style="padding:0 22px; text-align:right; font-size:12px; font-weight:600; color:var(--text-2);">654명</td>
+              <td style="padding:0 22px;">
+                <div style="display:flex; align-items:center; gap:8px; justify-content:flex-end;">
+                  <div style="flex:1; height:6px; background:var(--border-2); border-radius:99px; overflow:hidden; max-width:100px;"><div style="width:30%; height:100%; background:var(--blue); border-radius:99px;"></div></div>
+                  <span style="font-size:12px; font-weight:700; color:var(--blue); min-width:36px; text-align:right;">30.0%</span>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <div style="padding:8px 22px; font-size:10px; color:var(--text-3); border-top:1px solid var(--border-2);">※ 중복 선택 가능</div>
+      </div>
+
+      <!-- 법인별 비교 탭 -->
+      <div id="mc-tab-corp" style="display:none;">
+        <div style="display:flex; justify-content:flex-end; padding:10px 22px 6px; font-size:10px; color:var(--text-3);">(단위: %)</div>
+        <table style="width:100%; border-collapse:collapse;">
+          <thead>
+            <tr style="background:var(--bg); border-bottom:1px solid var(--border-2);">
+              <th style="padding:8px 22px; font-size:10px; font-weight:700; color:var(--text-3); text-align:left; width:140px;">법인</th>
+              <th style="padding:8px 22px; font-size:10px; font-weight:700; color:var(--text-3); text-align:right;">목표 선택률</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom:1px solid var(--border-2); height:44px;"><td style="padding:0 22px; font-size:12.5px; font-weight:600; color:var(--text-1);">삼안</td><td style="padding:0 22px;"><div style="display:flex; align-items:center; gap:10px; justify-content:flex-end;"><div style="flex:1; height:6px; background:var(--border-2); border-radius:99px; overflow:hidden;"><div style="width:75%; height:100%; background:var(--green-dark); border-radius:99px;"></div></div><span style="font-size:12px; font-weight:700; color:var(--green-dark); min-width:36px; text-align:right;">75.0%</span></div></td></tr>
+            <tr style="border-bottom:1px solid var(--border-2); height:44px;"><td style="padding:0 22px; font-size:12.5px; font-weight:600; color:var(--text-1);">한맥</td><td style="padding:0 22px;"><div style="display:flex; align-items:center; gap:10px; justify-content:flex-end;"><div style="flex:1; height:6px; background:var(--border-2); border-radius:99px; overflow:hidden;"><div style="width:74.5%; height:100%; background:var(--green-dark); border-radius:99px;"></div></div><span style="font-size:12px; font-weight:700; color:var(--green-dark); min-width:36px; text-align:right;">74.5%</span></div></td></tr>
+            <tr style="border-bottom:1px solid var(--border-2); height:44px;"><td style="padding:0 22px; font-size:12.5px; font-weight:600; color:var(--text-1);">바론</td><td style="padding:0 22px;"><div style="display:flex; align-items:center; gap:10px; justify-content:flex-end;"><div style="flex:1; height:6px; background:var(--border-2); border-radius:99px; overflow:hidden;"><div style="width:67.1%; height:100%; background:var(--green-dark); border-radius:99px;"></div></div><span style="font-size:12px; font-weight:700; color:var(--green-dark); min-width:36px; text-align:right;">67.1%</span></div></td></tr>
+            <tr style="border-bottom:1px solid var(--border-2); height:44px;"><td style="padding:0 22px; font-size:12.5px; font-weight:600; color:var(--text-1);">장헌산업</td><td style="padding:0 22px;"><div style="display:flex; align-items:center; gap:10px; justify-content:flex-end;"><div style="flex:1; height:6px; background:var(--border-2); border-radius:99px; overflow:hidden;"><div style="width:69.9%; height:100%; background:var(--green-dark); border-radius:99px;"></div></div><span style="font-size:12px; font-weight:700; color:var(--green-dark); min-width:36px; text-align:right;">69.9%</span></div></td></tr>
+            <tr style="border-bottom:1px solid var(--border-2); height:44px;"><td style="padding:0 22px; font-size:12.5px; font-weight:600; color:var(--text-1);">한라</td><td style="padding:0 22px;"><div style="display:flex; align-items:center; gap:10px; justify-content:flex-end;"><div style="flex:1; height:6px; background:var(--border-2); border-radius:99px; overflow:hidden;"><div style="width:69.5%; height:100%; background:var(--green-dark); border-radius:99px;"></div></div><span style="font-size:12px; font-weight:700; color:var(--green-dark); min-width:36px; text-align:right;">69.5%</span></div></td></tr>
+            <tr style="border-bottom:1px solid var(--border-2); height:44px;"><td style="padding:0 22px; font-size:12.5px; font-weight:600; color:var(--text-1);">PTC</td><td style="padding:0 22px;"><div style="display:flex; align-items:center; gap:10px; justify-content:flex-end;"><div style="flex:1; height:6px; background:var(--border-2); border-radius:99px; overflow:hidden;"><div style="width:66.7%; height:100%; background:var(--green-dark); border-radius:99px;"></div></div><span style="font-size:12px; font-weight:700; color:var(--green-dark); min-width:36px; text-align:right;">66.7%</span></div></td></tr>
+            <tr style="height:44px;"><td style="padding:0 22px; font-size:12.5px; font-weight:600; color:var(--text-1);">(주)장헌</td><td style="padding:0 22px;"><div style="display:flex; align-items:center; gap:10px; justify-content:flex-end;"><div style="flex:1; height:6px; background:var(--border-2); border-radius:99px; overflow:hidden;"><div style="width:55.8%; height:100%; background:var(--green-dark); border-radius:99px;"></div></div><span style="font-size:12px; font-weight:700; color:var(--green-dark); min-width:36px; text-align:right;">55.8%</span></div></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+
+    <div style="padding:11px 22px; border-top:1px solid var(--border); background:var(--surface); display:flex; justify-content:flex-end;">
+      <button onclick="closeMcModal()" style="padding:6px 18px; border-radius:6px; border:1px solid var(--border); background:var(--surface); font-size:12px; font-weight:500; color:var(--text-2); cursor:pointer; font-family:'Pretendard',sans-serif;">닫기</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const today = new Date();
+  document.getElementById('hdr-date').textContent =
+    `${today.getFullYear()}.${String(today.getMonth()+1).padStart(2,'0')}.${String(today.getDate()).padStart(2,'0')}`;
+
+  // 법인별 접속률 날짜 초기값 (이번 분기)
+  const qFrom = new Date(today.getFullYear(), 3, 1); // 4월 1일
+  const qTo   = new Date(today.getFullYear(), 5, 30); // 6월 30일
+  const fd = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+  document.getElementById('corp-from').value = fd(qFrom);
+  document.getElementById('corp-to').value   = fd(qTo);
+
+  document.querySelectorAll('.nav-item').forEach(item => {
+    item.addEventListener('click', () => {
+      document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+      item.classList.add('active');
+    });
+  });
+
+  function switchTab(tab) {
+    const goalBtn = document.getElementById('mc-tab-goal-btn');
+    const corpBtn = document.getElementById('mc-tab-corp-btn');
+    const goalContent = document.getElementById('mc-tab-goal');
+    const corpContent = document.getElementById('mc-tab-corp');
+    if (tab === 'goal') {
+      goalBtn.style.color = 'var(--blue)'; goalBtn.style.borderBottomColor = 'var(--blue)'; goalBtn.style.fontWeight = '600';
+      corpBtn.style.color = 'var(--text-3)'; corpBtn.style.borderBottomColor = 'transparent'; corpBtn.style.fontWeight = '500';
+      goalContent.style.display = 'block'; corpContent.style.display = 'none';
+    } else {
+      corpBtn.style.color = 'var(--blue)'; corpBtn.style.borderBottomColor = 'var(--blue)'; corpBtn.style.fontWeight = '600';
+      goalBtn.style.color = 'var(--text-3)'; goalBtn.style.borderBottomColor = 'transparent'; goalBtn.style.fontWeight = '500';
+      corpContent.style.display = 'block'; goalContent.style.display = 'none';
+    }
+  }
+
+  function openMcModal(){
+    var m=document.getElementById("mc-modal");
+    m.style.display="flex";
+  }
+  function closeMcModal(){
+    document.getElementById("mc-modal").style.display="none";
+  }
+  document.addEventListener("keydown",function(e){if(e.key==="Escape")closeMcModal();});
+  document.getElementById("mc-modal").addEventListener("click",function(e){if(e.target===this)closeMcModal();});
+
+  // 호버 바 툴팁
+  const tooltip = document.getElementById('bar-tooltip');
+  document.querySelectorAll('.hover-bar').forEach(bar => {
+    bar.addEventListener('mouseenter', () => { tooltip.textContent = bar.dataset.tip; tooltip.style.display = 'block'; bar.style.opacity = '0.8'; });
+    bar.addEventListener('mousemove', e => { tooltip.style.left = (e.clientX + 12) + 'px'; tooltip.style.top = (e.clientY - 34) + 'px'; });
+    bar.addEventListener('mouseleave', () => { tooltip.style.display = 'none'; bar.style.opacity = '1'; });
+  });
+
+  document.querySelectorAll(".filter-group").forEach(group => {
+    group.querySelectorAll('.filter-tag').forEach(tag => {
+      tag.addEventListener('click', () => {
+        group.querySelectorAll('.filter-tag').forEach(t => t.classList.remove('active'));
+        tag.classList.add('active');
+      });
+    });
+  });
+</script>
+</body>
+</html>
